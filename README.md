@@ -1,4 +1,8 @@
 # Modul 2 — Rasterisasi dan denah
+# Praktikum Grafika Komputer Modul 2
+
+# Nama / NIM: Satrio Putra Pratama / 20241337035
+# Program Studi: S1 Informatika, Universitas Muhammadiyah Surabaya
 
 Implementasi JavaScript rasterisasi garis/segitiga, viewer Three.js, hasil percobaan, dan keterbatasannya ada di [laporan](LAPORAN.md). Input [myplan.json](myplan.json) ditelusuri secara sederhana dari [denah Borobudur oleh Indon, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borobudur_Ground_Plan.png), 2007, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Penelusuran dan penyederhanaan ini merupakan adaptasi; data yang diturunkan dibagikan di bawah lisensi yang sama. Lebar 123 m dikalibrasi menggunakan [UNESCO](https://whc.unesco.org/document/186919); titik-titik adalah perkiraan, bukan pengukuran survei. [Sumber gambar](bukti/borobudur_ground_plan_source.png) disertakan bersama atribusi ini. Salinan [web/myplan.json](web/myplan.json) diperlukan agar `serve web` dapat mengakses data. Jika mengubah denah, perbarui kedua salinan tersebut.
 
