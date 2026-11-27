@@ -1,0 +1,22 @@
+// Demonstrasi Lab A1: baca denah dan ikuti satu segmen ke layar.
+import { loadPlan, makeWorldToScreen } from './plan.mjs';
+const plan = loadPlan('myplan.json');
+const wall = plan.polylines.find(p => p.id === 'batas_luar');
+if (!wall || wall.points.length < 2) throw new Error('Segmen batas_luar tidak ditemukan');
+const [a, b] = wall.points;
+const toScreen = makeWorldToScreen(plan, 600);
+console.log('A1 — INPUT DAN PIPELINE DENAH BOROBUDUR');
+console.log(`Denah            : ${plan.name}`);
+console.log(`Satuan           : ${plan.units}`);
+console.log(`scale_px_per_m   : ${plan.scale_px_per_m}`);
+console.log(`origin_m         : ${JSON.stringify(plan.origin_m)}`);
+console.log(`Polyline         : ${wall.id} (${wall.category})`);
+console.log(`Segmen dunia     : ${JSON.stringify(a)} → ${JSON.stringify(b)} meter`);
+console.log(`Segmen layar     : ${JSON.stringify(toScreen(a))} → ${JSON.stringify(toScreen(b))} piksel`);
+console.log('\nTAHAP PIPELINE');
+console.log('1. Input/model   : baca titik, kategori, skala, dan origin dari JSON');
+console.log('2. Transformasi  : ubah meter ke piksel dan balik arah sumbu y');
+console.log('3. Vertex/kamera : masukkan titik ke geometri; proyeksikan dengan kamera');
+console.log('4. Clipping      : batasi primitif ke area pandang dan petakan ke viewport');
+console.log('5. Rasterisasi   : tentukan sampel piksel yang terkena segmen');
+console.log('6. Fragment      : tentukan warna dan tulis hasil ke framebuffer/canvas');
